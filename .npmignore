@@ -1,0 +1,25 @@
+# Source files
+src/
+tsconfig.json
+rollup.config.js
+
+# Development files
+*.log
+.DS_Store
+.env*
+
+# IDE files
+.vscode/
+.idea/
+
+# Test files
+**/*.test.*
+**/*.spec.*
+**/*.stories.*
+
+# Git
+.git/
+.gitignore
+
+# Node modules
+node_modules/

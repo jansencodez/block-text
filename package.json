@@ -1,0 +1,65 @@
+{
+  "name": "block-text",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "A Notion-like block editor library for React with rich text formatting, syntax highlighting, and LaTeX support",
+  "main": "dist/index.js",
+  "module": "dist/index.esm.js",
+  "types": "dist/index.d.ts",
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "keywords": [
+    "react",
+    "editor",
+    "block-editor",
+    "notion",
+    "rich-text",
+    "latex",
+    "syntax-highlighting",
+    "typescript"
+  ],
+  "author": "Cliff Jansen",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/jansencodez/block-text.git"
+  },
+  "homepage": "https://github.com/jansencodez/block-text#readme",
+  "bugs": {
+    "url": "https://github.com/jansencodez/block-text/issues"
+  },
+  "scripts": {
+    "build": "rollup -c",
+    "dev": "rollup -c -w",
+    "prepublishOnly": "npm run build",
+    "test": "echo \"No tests specified\" && exit 0",
+    "lint": "echo \"No linting configured\" && exit 0",
+    "version": "npm run build && git add -A dist",
+    "postversion": "git push && git push --tags"
+  },
+  "peerDependencies": {
+    "react": ">=18.0.0",
+    "react-dom": ">=18.0.0"
+  },
+  "dependencies": {
+    "katex": "^0.16.22",
+    "prismjs": "^1.30.0",
+    "react-icons": "^5.0.1"
+  },
+  "devDependencies": {
+    "@rollup/plugin-commonjs": "^28.0.6",
+    "@rollup/plugin-node-resolve": "^15.3.1",
+    "@rollup/plugin-typescript": "^12.1.4",
+    "@types/katex": "^0.16.7",
+    "@types/prismjs": "^1.26.5",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "rollup": "^4.51.0",
+    "rollup-plugin-dts": "^6.2.3",
+    "rollup-plugin-peer-deps-external": "^2.2.4",
+    "rollup-plugin-postcss": "^4.0.2",
+    "typescript": "^5"
+  }
+}

@@ -40,15 +40,50 @@ export interface Block {
   };
 }
 
+// Page structure for multi-page documents
+export interface Page {
+  id: string;
+  title: string;
+  blocks: Block[];
+  order: number;
+}
+
+// Document structure for booklets/multi-page documents
+export interface Document {
+  id: string;
+  title: string;
+  description?: string;
+  category?: string;
+  author?: string;
+  createdAt?: string;
+  updatedAt?: string;
+  pages: Page[];
+}
+
 // Editor props interface
 export interface EditorProps {
   blocks: Block[];
   onChange: (blocks: Block[]) => void;
   className?: string;
+  isDarkMode?: boolean;
 }
 
 // Renderer props interface
 export interface RendererProps {
   blocks: Block[];
+  className?: string;
+}
+
+// Multi-page editor props interface
+export interface MultiPageEditorProps {
+  document: Document;
+  onChange: (document: Document) => void;
+  className?: string;
+  isDarkMode?: boolean;
+}
+
+// Multi-page renderer props interface
+export interface MultiPageRendererProps {
+  document: Document;
   className?: string;
 }

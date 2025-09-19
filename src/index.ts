@@ -6,6 +6,8 @@ export { BlockEditor } from "./components/BlockEditor";
 export { BlockRenderer } from "./components/BlockRenderer";
 export { InlineText } from "./components/InlineText";
 export { SyntaxHighlighter } from "./components/SyntaxHighlighter";
+export { MultiPageEditor } from "./components/MultiPageEditor";
+export { MultiPageRenderer } from "./components/MultiPageRenderer";
 
 // Export plugins
 export { Formula } from "./plugins/Formula";
@@ -43,4 +45,28 @@ export const createTextSegment = (
 ): import("./types").TextSegment => ({
   text,
   formats,
+});
+
+export const createPage = (
+  title: string,
+  blocks: import("./types").Block[] = [],
+  order: number = 0
+): import("./types").Page => ({
+  id: Date.now().toString() + Math.random().toString(36).substr(2, 9),
+  title,
+  blocks,
+  order,
+});
+
+export const createDocument = (
+  title: string,
+  pages: import("./types").Page[] = [],
+  metadata?: Partial<import("./types").Document>
+): import("./types").Document => ({
+  id: Date.now().toString() + Math.random().toString(36).substr(2, 9),
+  title,
+  pages,
+  createdAt: new Date().toISOString(),
+  updatedAt: new Date().toISOString(),
+  ...metadata,
 });

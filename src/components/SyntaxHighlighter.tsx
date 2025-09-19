@@ -4,6 +4,8 @@ import Prism from "prismjs";
 // Import only the most reliable language components
 import "prismjs/components/prism-javascript";
 import "prismjs/components/prism-typescript";
+import "prismjs/components/prism-jsx";
+import "prismjs/components/prism-tsx";
 import "prismjs/components/prism-python";
 import "prismjs/components/prism-java";
 import "prismjs/components/prism-c";
@@ -38,7 +40,9 @@ export const SyntaxHighlighter: React.FC<SyntaxHighlighterProps> = ({
       html: "markup",
       xml: "markup",
       js: "javascript",
+      jsx: "jsx",
       ts: "typescript",
+      tsx: "tsx",
       py: "python",
       sh: "bash",
       shell: "bash",
